@@ -1,0 +1,2 @@
+# Windows toplu is dosyalari CRLF ile checkout edilsin (cmd, LF satir sonunda goto etiketlerini bozabilir)
+*.bat text eol=crlf
