@@ -90,6 +90,12 @@ Paket yapısı (`src/foodlens/`, `app/`, `scripts/`, `tests/`, `configs/`, `note
 - README: kurulum, model yerleştirme (3 arama yolu), 2 çalıştırma yolu, gerçek `/predict` + `/explain` JSON örnekleri, mock mod, checkpoint sözleşmesi, sorun giderme.
 - **Doğrulandı (gerçek `best.pt` + gerçek pizza fotoğrafı):** `pizza %61,95`; Grad-CAM ısı haritası pizzanın üzerinde; `python yemek_API/yemek_API.py`, `uvicorn yemek_API.yemek_API:app`, `cd yemek_API && uvicorn yemek_API:app` → üçü de 200; 415/400/503 hata yolları doğru.
 
+### ✓ Ek — Tek tıkla başlatıcılar (`calistir.bat` / `calistir_api.bat`)
+- `calistir.bat`: Gradio arayüzü (`http://127.0.0.1:7860`) — Python'u bulur (`.venv` → `venv` → `py -3` → `python`), paketleri + `runs/*/best.pt`'yi kontrol eder, sunucuyu başlatır, tarayıcıyı 8 sn sonra otomatik açar.
+- `calistir_api.bat`: FastAPI (`http://127.0.0.1:8000/docs`) — aynı kontroller + Swagger'ı açar.
+- `--kontrol` parametresi: sunucuyu açmadan ortam/model denetimi (`exit 0`).
+- Doğrulandı: iki kısayolun `--kontrol` çıktısı; `calistir_api.bat` gerçek çalıştırma → `GET /` 200 + `/docs` 200, sonra kapatıldı.
+
 ## Sırada Ne Var (özet)
 1. **Push (kullanıcı):** `C:\Projects\Food-Image-Classification` içinde `git push -u origin feature/foodlens-integration` → GitHub'da PR aç.
 2. **Teslim notu:** değişiklik özeti + test kanıtı (57 passed) + pizza örnek JSON + Grad-CAM görseli.

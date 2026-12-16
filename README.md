@@ -41,6 +41,26 @@ python app/gradio_app.py
 
 `best.pt` yoksa servis **mock** modda çalışır (`kaynak: "mock"`); Gradio bilgi mesajı gösterir.
 
+### Tek tıkla çalıştırma (Windows)
+
+| Dosya | Ne açar | Adres |
+|---|---|---|
+| **`calistir.bat`** | Gradio arayüzü | http://127.0.0.1:7860 |
+| **`calistir_api.bat`** | FastAPI + Swagger | http://127.0.0.1:8000/docs |
+
+Çift tıklamak yeterli. Kısayol sırayla:
+
+1. Python'u bulur (`.venv` → `venv` → `py -3` → `python`)
+2. Gerekli paketleri kontrol eder, eksikse kurulum komutunu söyler
+3. `runs/*/best.pt` içinde model arar (yoksa uyarır, mock modda açılır)
+4. Sunucuyu başlatır ve tarayıcıyı otomatik açar
+
+Sunucuyu açmadan sadece ortamı denetlemek için:
+
+```powershell
+calistir.bat --kontrol
+```
+
 ---
 
 ## Proje yapısı
